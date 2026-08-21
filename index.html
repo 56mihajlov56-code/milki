@@ -5,176 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>milk mini</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Roboto, sans-serif;
-      background: #f4eff8;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    #app {
-      max-width: 960px;
-      width: 100%;
-      background: #ffffff;
-      border-radius: 32px;
-      padding: 28px 32px;
-      box-shadow: 0 20px 60px rgba(181, 138, 214, 0.25);
-    }
-    .logo {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: #b58ad6;
-      padding-bottom: 14px;
-      border-bottom: 4px solid #b58ad6;
-      margin-bottom: 24px;
-    }
-    .logo .mini {
-      background: #b58ad6;
-      color: white;
-      padding: 0 14px;
-      border-radius: 40px;
-      font-size: 1.2rem;
-      line-height: 1.8;
-      font-weight: 600;
-    }
-    .btn {
-      display: inline-block;
-      border: none;
-      padding: 10px 28px;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: white;
-      background: linear-gradient(135deg, #b58ad6, #9f6fc4);
-      box-shadow: 0 4px 12px rgba(181, 138, 214, 0.4);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: center;
-    }
-    .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 24px rgba(181, 138, 214, 0.5); }
-    .btn:active { transform: scale(0.96); }
-    .btn-outline {
-      background: transparent;
-      color: #b58ad6;
-      box-shadow: inset 0 0 0 2px #b58ad6;
-      background: white;
-    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family: Arial; background: #f4eff8; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    #app { max-width: 600px; width: 100%; background: white; border-radius: 32px; padding: 28px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .logo { font-size: 2rem; font-weight: 800; color: #b58ad6; border-bottom: 3px solid #b58ad6; padding-bottom: 12px; margin-bottom: 20px; }
+    .logo .mini { background: #b58ad6; color: white; padding: 0 12px; border-radius: 30px; font-size: 1rem; }
+    .btn { border: none; padding: 10px 24px; border-radius: 60px; font-weight: 600; color: white; background: #b58ad6; cursor: pointer; transition: 0.2s; }
+    .btn:hover { background: #9f6fc4; }
+    .btn-outline { background: transparent; color: #b58ad6; border: 2px solid #b58ad6; }
     .btn-outline:hover { background: #b58ad6; color: white; }
-    .btn-danger {
-      background: linear-gradient(135deg, #e57373, #d32f2f);
-      box-shadow: 0 4px 12px rgba(211,47,47,0.3);
-    }
-    .btn-yandex {
-      background: #ffdb4d;
-      color: #1a1a1a;
-      box-shadow: 0 4px 12px rgba(255,219,77,0.4);
-    }
-    input {
-      padding: 10px 18px;
-      border: 2px solid #e0d6e8;
-      border-radius: 60px;
-      font-size: 0.95rem;
-      outline: none;
-      background: #fcfafe;
-      width: 100%;
-      max-width: 220px;
-    }
-    input:focus { border-color: #b58ad6; box-shadow: 0 0 0 4px rgba(181,138,214,0.2); }
-    .auth-block {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      background: #f5eff9;
-      padding: 20px 24px;
-      border-radius: 40px;
-      margin-bottom: 28px;
-    }
-    .chat-container {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    .contacts {
-      flex: 1 1 200px;
-      background: #f8f3fc;
-      border-radius: 28px;
-      padding: 16px 18px;
-    }
-    .contacts h4 { color: #b58ad6; font-size: 1.1rem; margin-bottom: 10px; }
-    .contacts ul { list-style: none; padding: 0; margin: 0; }
-    .contacts li {
-      padding: 8px 14px;
-      border-radius: 40px;
-      cursor: pointer;
-      transition: 0.15s;
-      border: 2px solid transparent;
-      margin-bottom: 4px;
-      font-weight: 500;
-    }
-    .contacts li:hover { background: #b58ad6; color: white; border-color: #b58ad6; }
-    .chat-window { flex: 3 1 400px; }
-    .chat-header { font-weight: 700; font-size: 1.2rem; color: #7a4b8f; margin-bottom: 6px; }
-    .chat-header span { color: #b58ad6; }
-    .messages-box {
-      border: 2px solid #dcc4e8;
-      border-radius: 24px;
-      padding: 14px 16px;
-      height: 280px;
-      overflow-y: auto;
-      background: #fcfaff;
-      margin-bottom: 12px;
-    }
-    .message {
-      margin: 6px 0;
-      padding: 8px 18px;
-      border-radius: 30px;
-      max-width: 80%;
-      word-break: break-word;
-    }
-    .my-message {
-      background: #b58ad6;
-      color: white;
-      margin-left: auto;
-      border-bottom-right-radius: 6px;
-    }
-    .other-message {
-      background: #ede4f2;
-      color: #2d1b3a;
-      border-bottom-left-radius: 6px;
-    }
-    .input-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    input { padding: 10px 16px; border: 2px solid #ddd; border-radius: 60px; outline: none; width: 100%; max-width: 200px; }
+    input:focus { border-color: #b58ad6; }
+    .auth-block { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #f5eff9; padding: 16px 20px; border-radius: 40px; margin-bottom: 20px; }
+    .chat-container { display: flex; gap: 16px; flex-wrap: wrap; }
+    .contacts { flex: 1; background: #f8f3fc; border-radius: 20px; padding: 12px; }
+    .contacts ul { list-style: none; padding: 0; }
+    .contacts li { padding: 6px 12px; border-radius: 30px; cursor: pointer; border: 2px solid transparent; margin-bottom: 4px; }
+    .contacts li:hover { background: #b58ad6; color: white; }
+    .chat-window { flex: 2; }
+    .messages-box { border: 2px solid #dcc4e8; border-radius: 20px; padding: 12px; height: 250px; overflow-y: auto; background: #fcfaff; margin-bottom: 10px; }
+    .message { margin: 4px 0; padding: 6px 14px; border-radius: 20px; max-width: 80%; }
+    .my-message { background: #b58ad6; color: white; margin-left: auto; }
+    .other-message { background: #ede4f2; color: #2d1b3a; }
+    .input-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .input-row input { flex: 1; max-width: none; }
-    .call-area {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 3px solid #b58ad6;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-    .call-area video {
-      width: 140px;
-      background: #1a1a1a;
-      border-radius: 20px;
-      border: 3px solid #b58ad6;
-    }
-    @media (max-width: 600px) {
-      #app { padding: 16px; }
-      .logo { font-size: 1.8rem; }
-      .auth-block { flex-direction: column; align-items: stretch; }
-      .auth-block input { max-width: 100%; }
-    }
+    @media (max-width: 500px) { #app { padding: 16px; } .auth-block { flex-direction: column; } }
   </style>
 </head>
 <body>
@@ -183,79 +38,70 @@
 
   <div id="auth">
     <div class="auth-block">
-      <input type="text" id="phone" placeholder="Номер телефона" />
-      <input type="password" id="password" placeholder="Пароль" />
-      <input type="text" id="name" placeholder="Имя (при регистрации)" />
+      <input type="text" id="phone" placeholder="Телефон">
+      <input type="password" id="password" placeholder="Пароль">
+      <input type="text" id="name" placeholder="Имя (при рег.)">
       <button class="btn" onclick="registerUser()">Регистрация</button>
       <button class="btn" onclick="loginUser()">Вход</button>
-      <button class="btn btn-yandex" onclick="yandexLogin()">Яндекс ID</button>
     </div>
   </div>
 
   <div id="chat" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-      <span style="font-size:1.1rem;">Привет, <strong id="userName"></strong></span>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span>Привет, <strong id="userName"></strong></span>
       <button class="btn btn-outline" onclick="logoutUser()">Выйти</button>
     </div>
     <div class="chat-container">
-      <div class="contacts">
-        <h4>Контакты</h4>
-        <ul id="userList"></ul>
-      </div>
+      <div class="contacts"><h4>Контакты</h4><ul id="userList"></ul></div>
       <div class="chat-window">
         <div class="chat-header">Чат с <span id="chatPartner">...</span></div>
         <div id="messages" class="messages-box"></div>
         <div class="input-row">
-          <input type="text" id="msgInput" placeholder="Введите сообщение..." />
+          <input type="text" id="msgInput" placeholder="Сообщение...">
           <button class="btn" onclick="sendMessage()">Отправить</button>
-          <button class="btn" onclick="startCall()">Звонок</button>
         </div>
       </div>
-    </div>
-    <div class="call-area">
-      <video id="localVideo" autoplay muted></video>
-      <video id="remoteVideo" autoplay></video>
-      <button class="btn btn-danger" onclick="hangUpCall()">Завершить звонок</button>
     </div>
   </div>
 </div>
 
 <script>
-  // ====== ИСПОЛЬЗУЕМ ОТНОСИТЕЛЬНЫЕ ПУТИ (ПОРТ 3000) ======
-  // API и WebSocket будут на том же порту, что и страница.
-  // Это позволяет открывать через http://s90236x2.beget.tech:3000/
-  const WS_URL = `ws://${window.location.host}`; // автоматически подхватит порт 3000
+  // ========== УКАЗЫВАЕМ ПОЛНЫЙ URL PHP-СЕРВЕРА НА BEGET ==========
+  const BASE = 'http://s90236x2.beget.tech/server.php';
 
   let token = localStorage.getItem('token') || null;
   let currentUser = null;
-  let ws = null;
   let currentChatPartner = null;
-  let peer = null;
-  let localStream = null;
-  let remoteStream = null;
+  let pollInterval = null;
 
-  function apiCall(method, endpoint, data) {
-    return fetch(endpoint, {
-      method,
+  function apiCall(action, data) {
+    return fetch(BASE + '?action=' + action, {
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: data ? JSON.stringify(data) : undefined
+      body: JSON.stringify(data)
     }).then(r => r.json());
+  }
+
+  function apiGet(action, params) {
+    let url = BASE + '?action=' + action;
+    if (params) url += '&' + new URLSearchParams(params);
+    return fetch(url).then(r => r.json());
   }
 
   async function registerUser() {
     const phone = document.getElementById('phone').value.trim();
     const password = document.getElementById('password').value.trim();
     const name = document.getElementById('name').value.trim() || phone;
-    if (!phone || !password) return alert('Заполните телефон и пароль');
-    const res = await apiCall('POST', '/register', { phone, password, name });
+    if (!phone || !password) return alert('Заполните поля');
+    const res = await apiCall('register', { phone, password, name });
     alert(res.success ? 'Регистрация успешна! Теперь войдите.' : 'Ошибка: ' + res.error);
   }
 
   async function loginUser() {
     const phone = document.getElementById('phone').value.trim();
     const password = document.getElementById('password').value.trim();
-    if (!phone || !password) return alert('Введите телефон и пароль');
-    const res = await apiCall('POST', '/login', { phone, password });
+    if (!phone || !password) return alert('Введите данные');
+    const res = await apiCall('login', { phone, password });
     if (res.success) {
       token = res.token;
       localStorage.setItem('token', token);
@@ -263,67 +109,50 @@
       document.getElementById('userName').textContent = currentUser.name;
       document.getElementById('auth').style.display = 'none';
       document.getElementById('chat').style.display = 'block';
-      connectWebSocket();
       loadUsers();
-    } else alert('Ошибка входа: ' + res.error);
+      startPolling();
+    } else alert('Ошибка: ' + res.error);
   }
 
   function logoutUser() {
     localStorage.removeItem('token');
     token = null;
     currentUser = null;
-    if (ws) ws.close();
-    document.getElementById('auth').style.display = 'block';
-    document.getElementById('chat').style.display = 'none';
-    document.getElementById('userList').innerHTML = '';
-    document.getElementById('messages').innerHTML = '';
+    if (pollInterval) clearInterval(pollInterval);
+    location.reload();
   }
 
   (async function init() {
     if (token) {
-      const res = await apiCall('POST', '/verify', { token });
+      const res = await apiCall('verify', { token });
       if (res.user) {
         currentUser = res.user;
         document.getElementById('userName').textContent = currentUser.name;
         document.getElementById('auth').style.display = 'none';
         document.getElementById('chat').style.display = 'block';
-        connectWebSocket();
         loadUsers();
+        startPolling();
         return;
-      } else localStorage.removeItem('token');
+      }
     }
     document.getElementById('auth').style.display = 'block';
   })();
 
-  function connectWebSocket() {
-    ws = new WebSocket(WS_URL);
-    ws.onopen = () => ws.send(JSON.stringify({ type: 'join', userId: currentUser.id }));
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      switch (data.type) {
-        case 'new_message':
-          if (data.message.from === currentChatPartner || data.message.to === currentChatPartner)
-            renderMessage(data.message);
-          break;
-        case 'incoming-call':
-          if (confirm('Входящий звонок от ' + data.from + '. Ответить?'))
-            answerCall(data.from, data.offer);
-          break;
-        case 'call-answered':
-          if (peer) peer.signal(data.answer);
-          break;
-        case 'ice-candidate':
-          if (peer) peer.addIceCandidate(new RTCIceCandidate(data.candidate));
-          break;
-        case 'call-ended':
-          hangUpCall();
-          break;
+  function startPolling() {
+    if (pollInterval) clearInterval(pollInterval);
+    pollInterval = setInterval(async () => {
+      if (!currentUser || !currentChatPartner) return;
+      const history = await apiGet('history', { user1: currentUser.id, user2: currentChatPartner });
+      const box = document.getElementById('messages');
+      if (history.length > box.children.length) {
+        box.innerHTML = '';
+        history.forEach(msg => renderMessage(msg));
       }
-    };
+    }, 2000);
   }
 
   async function loadUsers() {
-    const users = await apiCall('GET', '/users');
+    const users = await apiGet('users');
     const list = document.getElementById('userList');
     list.innerHTML = '';
     users.forEach(u => {
@@ -337,10 +166,10 @@
 
   async function openChat(userId) {
     currentChatPartner = userId;
-    const users = await apiCall('GET', '/users');
+    const users = await apiGet('users');
     const partner = users.find(u => u.id === userId);
     document.getElementById('chatPartner').textContent = partner ? partner.name : userId;
-    const history = await apiCall('GET', '/history/' + currentUser.id + '/' + userId);
+    const history = await apiGet('history', { user1: currentUser.id, user2: userId });
     document.getElementById('messages').innerHTML = '';
     history.forEach(msg => renderMessage(msg));
   }
@@ -348,8 +177,7 @@
   function renderMessage(msg) {
     const div = document.createElement('div');
     div.className = 'message ' + (msg.from === currentUser.id ? 'my-message' : 'other-message');
-    const time = new Date(msg.timestamp).toLocaleTimeString();
-    div.textContent = (msg.from === currentUser.id ? 'Я' : 'Собеседник') + ' [' + time + ']: ' + msg.text;
+    div.textContent = (msg.from === currentUser.id ? 'Я' : 'Собеседник') + ': ' + msg.text;
     document.getElementById('messages').appendChild(div);
     document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
   }
@@ -358,87 +186,14 @@
     const input = document.getElementById('msgInput');
     const text = input.value.trim();
     if (!text || !currentChatPartner) return;
-    const res = await apiCall('POST', '/message', { from: currentUser.id, to: currentChatPartner, text });
+    const res = await apiCall('message', { from: currentUser.id, to: currentChatPartner, text });
     if (res.success) {
       input.value = '';
       renderMessage(res.msg);
     }
   }
 
-  async function startCall() {
-    if (!currentChatPartner) return alert('Выберите собеседника');
-    try {
-      localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-      document.getElementById('localVideo').srcObject = localStream;
-      peer = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-      localStream.getTracks().forEach(track => peer.addTrack(track, localStream));
-      peer.ontrack = (event) => {
-        remoteStream = event.streams[0];
-        document.getElementById('remoteVideo').srcObject = remoteStream;
-      };
-      peer.onicecandidate = (event) => {
-        if (event.candidate) ws.send(JSON.stringify({ type: 'ice-candidate', to: currentChatPartner, candidate: event.candidate }));
-      };
-      const offer = await peer.createOffer();
-      await peer.setLocalDescription(offer);
-      ws.send(JSON.stringify({ type: 'call-offer', to: currentChatPartner, offer: peer.localDescription }));
-    } catch (e) { alert('Нет доступа к камере или микрофону'); }
-  }
-
-  async function answerCall(from, offer) {
-    try {
-      localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-      document.getElementById('localVideo').srcObject = localStream;
-      peer = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-      localStream.getTracks().forEach(track => peer.addTrack(track, localStream));
-      peer.ontrack = (event) => {
-        remoteStream = event.streams[0];
-        document.getElementById('remoteVideo').srcObject = remoteStream;
-      };
-      peer.onicecandidate = (event) => {
-        if (event.candidate) ws.send(JSON.stringify({ type: 'ice-candidate', to: from, candidate: event.candidate }));
-      };
-      await peer.setRemoteDescription(new RTCSessionDescription(offer));
-      const answer = await peer.createAnswer();
-      await peer.setLocalDescription(answer);
-      ws.send(JSON.stringify({ type: 'call-answer', to: from, answer: peer.localDescription }));
-    } catch (e) { alert('Ошибка ответа на звонок'); }
-  }
-
-  function hangUpCall() {
-    if (peer) peer.close();
-    peer = null;
-    if (localStream) localStream.getTracks().forEach(t => t.stop());
-    localStream = null;
-    remoteStream = null;
-    document.getElementById('localVideo').srcObject = null;
-    document.getElementById('remoteVideo').srcObject = null;
-    if (currentChatPartner) ws.send(JSON.stringify({ type: 'end-call', to: currentChatPartner }));
-  }
-
-  async function yandexLogin() {
-    if (!currentUser) return alert('Сначала войдите по номеру');
-    const res = await apiCall('GET', '/yandex/auth-url');
-    if (res.url) {
-      window.open(res.url, '_blank');
-      const code = prompt('Вставьте код из URL после авторизации:');
-      if (code) {
-        const linkRes = await apiCall('POST', '/yandex/link', { code, userId: currentUser.id });
-        alert(linkRes.success ? 'Яндекс ID привязан!' : 'Ошибка привязки');
-      }
-    }
-  }
-
-  if (window.location.search.includes('code=')) {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get('code');
-    if (code && currentUser) {
-      apiCall('POST', '/yandex/link', { code, userId: currentUser.id })
-        .then(res => { if (res.success) alert('Яндекс ID привязан!'); });
-    }
-  }
-
-  document.getElementById('msgInput')?.addEventListener('keypress', (e) => {
+  document.getElementById('msgInput')?.addEventListener('keypress', e => {
     if (e.key === 'Enter') sendMessage();
   });
 </script>
